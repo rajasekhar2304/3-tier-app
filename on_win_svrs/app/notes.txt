@@ -1,0 +1,17 @@
+1) Install .NET SDK + Hosting Bundle
+URL: https://dotnet.microsoft.com/en-us/download
+Download and Install:
+✔ .NET SDK (latest LTS)
+✔ ASP.NET Core Hosting Bundle
+2) Verify Installation
+> dotnet --version
+3) Create Project
+> mkdir C:\app
+> cd C:\app
+> dotnet new webapi -n EmployeeAPI
+> cd EmployeeAPI
+> dotnet add package Microsoft.Data.SqlClient
+4) Replace Code program.cs
+5) Run Application
+> dotnet run
+6) 

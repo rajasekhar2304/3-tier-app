@@ -1,0 +1,38 @@
+1) Install IIS (WWW Service): Open PowerShell as Administrator
+> Install-WindowsFeature -name Web-Server -IncludeManagementTools
+2) Verify IIS
+> Get-WindowsFeature Web-Server 
+(or) browse localhost or public IP of web server
+3) Create User → prodwwwuser
+> net user prodwwwuser sekhaR@1234567890 /add
+4) Add to IIS group:
+> net localgroup "IIS_IUSRS" prodwwwuser /add
+5) Create Website Folder
+> mkdir C:\inetpub\employee-app
+6) Create Frontend HTML (Basic UI)
+Create file:
+> notepad C:\inetpub\employee-app\index.html
+7) Configure IIS(Internet Information Services) Site
+    Open: IIS Manager
+    Steps:
+        Go to Sites
+        Click Add Website
+        Configure:
+        Site Name: EmployeeApp
+        Physical Path: C:\inetpub\employee-app
+        Port: 80
+8) Run IIS under prodwwwuser
+    Change App Pool Identity
+    Go to:
+        Application Pools
+        Select: DefaultAppPool (or your pool)
+        Click:
+        Advanced Settings
+            Set:
+            Identity → Custom Account
+            Username: prodwwwuser
+            Password: sekhaR@1234567890
+9) Give Folder Permissions
+> icacls "C:\inetpub\employee-app" /grant "prodwwwuser:(OI)(CI)F" /T
+10) Restart IIS
+> iisreset            
